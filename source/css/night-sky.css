@@ -37,7 +37,7 @@ body {
 }
 
 .night-sky::before {
-  background: url("../images/anime-scenery.jpg") center / cover no-repeat;
+  background: url("../images/anime-scenery-hd.jpg") center / cover no-repeat;
 }
 
 .wallpaper-video {

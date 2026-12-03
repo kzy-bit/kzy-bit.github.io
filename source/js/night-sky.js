@@ -15,6 +15,11 @@
     toggle.append(icon);
     document.getElementById('sub-nav')?.prepend(toggle);
     let userPaused = false;
+    const wideScreen = window.matchMedia('(min-width: 1100px)').matches;
+    const connection = navigator.connection;
+    const useWideVideo = wideScreen && !connection?.saveData &&
+      !['slow-2g', '2g', '3g'].includes(connection?.effectiveType);
+    const videoSource = useWideVideo ? video.dataset.srcWide : video.dataset.src;
 
     function updateControl() {
       const label = video.paused ? '播放背景视频' : '暂停背景视频';
@@ -29,7 +34,7 @@
         video.pause();
         if (reducedMotion.matches) video.classList.remove('has-video-frame');
       } else {
-        if (!video.getAttribute('src')) video.src = video.dataset.src;
+        if (!video.getAttribute('src')) video.src = videoSource;
         video.play().catch(updateControl);
       }
       updateControl();
