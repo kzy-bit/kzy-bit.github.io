@@ -19,45 +19,15 @@ body {
 .night-sky {
   position: fixed;
   inset: 0;
-  overflow: hidden;
-  background: var(--night);
+  background: var(--night) url("../images/hatsune-miku.jpg") center / cover no-repeat;
   pointer-events: none;
 }
 
-.night-sky::before,
 .night-sky::after {
   position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(9, 19, 28, 0.53) 0%, rgba(9, 19, 28, 0.51) 56%, rgba(9, 19, 28, 0.18) 100%);
   content: "";
-}
-
-.night-sky::before,
-.wallpaper-video {
-  position: absolute;
-  inset: 0;
-}
-
-.night-sky::before {
-  background: url("../images/anime-scenery-hd.jpg") center / cover no-repeat;
-}
-
-.wallpaper-video {
-  z-index: 1;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0;
-  transition: opacity 260ms ease;
-}
-
-.wallpaper-video.has-video-frame { opacity: 1; }
-
-.night-sky::after {
-  z-index: 2;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 62% 24%, rgba(30, 20, 29, 0.2), transparent 63%),
-    linear-gradient(180deg, rgba(29, 19, 29, 0.26), rgba(29, 19, 29, 0.39) 44%, rgba(29, 19, 29, 0.52));
 }
 
 #container { z-index: 1; }
@@ -121,13 +91,6 @@ body {
 }
 #header-inner :is(.search-form-input, .search-form-submit) { color: var(--ink); }
 #mobile-nav { display: none; }
-
-#header-inner .wallpaper-toggle {
-  box-sizing: content-box;
-  border: 0;
-  background: transparent;
-}
-#header-inner .wallpaper-toggle[hidden] { display: none; }
 
 #header-title {
   inset: 37px 0 0;
@@ -313,8 +276,8 @@ body {
 }
 
 @media (max-width: 479px) {
-  .night-sky::before { background-position: 43% center; }
-  .wallpaper-video { object-position: 43% center; }
+  .night-sky { background-position: 62% center; }
+  .night-sky::after { background: rgba(9, 19, 28, 0.53); }
   #header-inner { top: 12px; }
   #header #search-form-wrap.on {
     width: calc(100% - 16px);
@@ -487,7 +450,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wallpaper-video { display: none; }
   .star-click-layer { display: none; }
   .mascot-figure, .mascot-wing, .mascot-eyelid { animation: none; }
 }
