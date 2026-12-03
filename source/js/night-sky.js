@@ -1,8 +1,5 @@
 (() => {
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const header = document.getElementById('header-outer');
-  const angelTemplate = document.getElementById('blog-angel-template');
-  if (header && angelTemplate) header.append(angelTemplate.content.cloneNode(true));
 
   const layer = document.querySelector('.star-click-layer');
   if (!layer) return;
